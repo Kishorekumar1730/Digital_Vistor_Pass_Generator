@@ -35,6 +35,11 @@ app.use((err, req, res, next) => {
     });
 });
 
-app.listen(config.PORT, () => {
-    console.log(`Server is running on http://localhost:${config.PORT}`);
-});
+if (require.main === module) {
+    app.listen(config.PORT, () => {
+        console.log(`Server is running on http://localhost:${config.PORT}`);
+    });
+}
+
+// Export the Express app for Serverless Deployment (Vercel)
+module.exports = app;

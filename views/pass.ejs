@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Visitor Pass</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/badge.css">
+</head>
+<body class="dark-theme pass-page-body">
+    <!-- Animated ambient background -->
+    <div class="ambient-background hide-on-print">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <nav class="navbar hide-on-print">
+        <div class="container">
+            <h1 class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px; stroke: var(--neon-accent);"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                Get Your VisitorPass
+            </h1>
+        </div>
+    </nav>
+
+    <main class="container pass-container">
+        
+        <!-- Premium Digital Wallet Card -->
+        <div class="badge-wrapper animate-fade-in-up">
+            <div class="badge-card" id="digitalPassCard">
+                
+                <!-- Badge Header -->
+                <div class="badge-header">
+                    <div class="badge-brand">
+                        <div class="badge-logo">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 2 22 12 17 22 22 12 2"></polygon>
+                            </svg>
+                        </div>
+                        <span class="badge-company">COGNIFYZ</span>
+                    </div>
+                    <div class="badge-id-area">
+                        <span class="badge-id-label">PASS ID</span>
+                        <span class="badge-id-value"><%= visitor.passId %></span>
+                    </div>
+                </div>
+
+                <!-- Badge Title & Status -->
+                <div class="badge-title-band">
+                    <h2 class="badge-title">SECURE ACCESS</h2>
+                    <div class="badge-status">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        AUTHORIZED
+                    </div>
+                </div>
+
+                <!-- Badge Main Body -->
+                <div class="badge-body">
+                    <!-- Photo & Basic Info -->
+                    <div class="badge-profile">
+                        <div class="badge-photo">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </div>
+                        <div class="badge-profile-info">
+                            <h3 class="badge-name"><%= visitor.visitorName %></h3>
+                            <p class="badge-role"><%= visitor.purposeOfVisit %> Visit</p>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Info Grid -->
+                    <div class="badge-details">
+                        <div class="badge-detail-item">
+                            <div class="detail-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>
+                            </div>
+                            <div class="detail-content">
+                                <span class="d-label">Hosted By</span>
+                                <span class="d-value"><%= visitor.personToMeet %></span>
+                            </div>
+                        </div>
+                        
+                        <div class="badge-detail-item">
+                            <div class="detail-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                            </div>
+                            <div class="detail-content">
+                                <span class="d-label">Scheduled Access</span>
+                                <span class="d-value"><%= visitor.visitDate %> &bull; <%= visitor.visitTime %></span>
+                            </div>
+                        </div>
+
+                        <div class="badge-detail-item">
+                            <div class="detail-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                            </div>
+                            <div class="detail-content">
+                                <span class="d-label">Verified Contact</span>
+                                <span class="d-value"><%= visitor.mobileNumber %></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Badge Footer & QR -->
+                <div class="badge-footer">
+                    <div class="badge-validity">
+                        <div class="v-item">
+                            <span class="v-label">Issue Date</span>
+                            <span class="v-value"><%= new Date().toLocaleDateString() %></span>
+                        </div>
+                        <div class="v-item">
+                            <span class="v-label">Valid Until</span>
+                            <span class="v-value">End of Business Day</span>
+                        </div>
+                    </div>
+                    <div class="badge-qr-container">
+                        <% if (visitor.qrCodeImage) { %>
+                            <img src="<%= visitor.qrCodeImage %>" alt="Secure QR Code" width="60" height="60" style="display: block;">
+                        <% } else { %>
+                            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="3" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="14" width="7" height="7"></rect>
+                                <rect x="3" y="14" width="7" height="7"></rect>
+                                <line x1="9" y1="9" x2="10" y2="10"></line>
+                                <line x1="15" y1="9" x2="16" y2="10"></line>
+                            </svg>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Center -->
+        <div class="action-center hide-on-print stagger-1">
+            <div class="action-row">
+                <button id="downloadBtn" class="btn-primary-action">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    Save Digital Pass
+                </button>
+                <button id="shareBtn" class="btn-glass">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                </button>
+            </div>
+            <div class="action-row stagger-2">
+                <button id="printBtn" class="btn-glass">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                    Print
+                </button>
+                <a href="/" class="btn-glass">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    New Pass
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="notification" class="toast-notification hide-on-print" aria-live="polite" role="status">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        <span id="notification-text">Action successful</span>
+    </div>
+
+    <!-- html2canvas for Download Functionality -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const printBtn = document.getElementById('printBtn');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const shareBtn = document.getElementById('shareBtn');
+            const passElement = document.getElementById('digitalPassCard');
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notification-text');
+
+            function showNotification(message, isError = false) {
+                notificationText.textContent = message;
+                if (isError) {
+                    notification.style.background = 'rgba(255, 51, 102, 0.15)';
+                    notification.style.borderColor = 'rgba(255, 51, 102, 0.4)';
+                    notification.querySelector('svg').outerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>';
+                }
+                notification.classList.add('show');
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 4000);
+            }
+
+            // Print Action
+            if (printBtn) {
+                printBtn.addEventListener('click', () => {
+                    window.print();
+                });
+            }
+
+            window.addEventListener('afterprint', () => {
+                showNotification('Pass printed successfully!');
+            });
+
+            // Share Action (Web Share API)
+            if (shareBtn) {
+                if (navigator.share) {
+                    shareBtn.addEventListener('click', async () => {
+                        try {
+                            await navigator.share({
+                                title: 'Visitor Pass',
+                                text: 'Here is your secure visitor pass.',
+                                url: window.location.href,
+                            });
+                            showNotification('Pass shared successfully!');
+                        } catch (err) {
+                            if (err.name !== 'AbortError') {
+                                showNotification('Could not share pass.', true);
+                            }
+                        }
+                    });
+                } else {
+                    shareBtn.style.display = 'none'; // Hide if unsupported
+                }
+            }
+
+            // Download Action
+            if (downloadBtn) {
+                downloadBtn.addEventListener('click', () => {
+                    const originalHTML = downloadBtn.innerHTML;
+                    downloadBtn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="animation: spin 1s linear infinite;"><line x1="12" y1="2" x2="12" y2="6"></line><line x1="12" y1="18" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="6" y2="12"></line><line x1="18" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line></svg> Encrypting & Saving...';
+                    downloadBtn.disabled = true;
+
+                    // Temporarily remove 3D transform for clean screenshot
+                    const wrapper = document.querySelector('.badge-wrapper');
+                    wrapper.style.transform = 'none';
+                    wrapper.style.perspective = 'none';
+                    passElement.style.transform = 'none';
+
+                    html2canvas(passElement, {
+                        scale: 3, 
+                        backgroundColor: '#050505', // Use dark bg instead of null for the realistic digital card look
+                        useCORS: true,
+                        logging: false
+                    }).then(canvas => {
+                        const link = document.createElement('a');
+                        link.download = `Secure_Pass_<%= visitor.passId %>.png`;
+                        link.href = canvas.toDataURL('image/png');
+                        link.click();
+                        
+                        downloadBtn.innerHTML = originalHTML;
+                        downloadBtn.disabled = false;
+                        
+                        // Restore 3D effects
+                        wrapper.style.transform = '';
+                        wrapper.style.perspective = '';
+                        passElement.style.transform = '';
+                        
+                        showNotification('Digital Pass saved securely!');
+                    }).catch(err => {
+                        console.error('Error generating canvas:', err);
+                        downloadBtn.innerHTML = originalHTML;
+                        downloadBtn.disabled = false;
+                        showNotification('Error saving digital pass.', true);
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
